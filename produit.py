@@ -53,7 +53,6 @@ class Magasin:
             if p.prix > plus_cher.prix:
                 plus_cher = p
         print(f"Produit le plus cher : {plus_cher.nom} - {plus_cher.prix} BIF")
-
                 
     
             

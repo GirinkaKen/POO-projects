@@ -51,6 +51,14 @@ class Ecole :
             if classe.nom_classe == nom_classe :
                 return classe 
         return None
+    
+    def afficher_etudiants_classe(self, nom_classe):
+        classe = self.trouver_classe(nom_classe)
+        if classe :
+            classe.afficher_etudiants()
+        else :
+            print("classe non trouvée")
+
 
     def ajouter_etudiant_dans_classe(self, nom_classe, etudiant) :
         classe = self.trouver_classe(nom_classe)
@@ -58,46 +66,71 @@ class Ecole :
             classe.ajouter_etudiant(etudiant)
         else:
             print("classe non trouvée")
+
+    def rechercher_etudiant(self , nom):
+        trouve = False
+        for classe in self.classes:
+            for etudiant in classe.liste_etudiants:
+                if etudiant.nom == nom :
+                    etudiant.etudiant_infos()
+                    print(f"classe: {classe.nom_classe}")
+                    trouve = True
+        if not trouve :
+            print("Etudiant non trouve")
+
+    def supprimer_etudiant(self, nom):
+        for classe in self.classes:
+            for etudiant in classe.liste_etudiants:
+                if etudiant.nom == nom :
+                    classe.liste_etudiants.remove(etudiant)
+                    print(f"Etudiant supprime de la classe {classe.nom_classe}")
+                    return
+        print("Etudiant non Trouve !!!")
             
-
-        
-            
-
-        
-e1 = Etudiant("Girinka", 20, 1)
-e2 = Etudiant("Irakoze", 22, 2)
-e3 = Etudiant("Nishimwe", 23, 3)
-e4 = Etudiant("irumva", 25, 4)
-
-cl1 = Classe("7eme")
-cl2 = Classe("8eme")
-cl3 = Classe("9eme")
-
-cl1.ajouter_etudiant(e1)
-cl2.ajouter_etudiant(e2)
-cl3.ajouter_etudiant(e3)
-
-cl1.afficher_etudiants()
-cl2.afficher_etudiants()
-cl3.afficher_etudiants()
-
-print("---------------------")
-
 ecole = Ecole("Lycee Bujumbura")
 
-ecole.ajouter_classe(cl1)
-ecole.ajouter_classe(cl2)
-ecole.ajouter_classe(cl3)
+while True :
+    print("\n ----- MENU -----")
+    print("1. Ajouter classe")
+    print("2. Ajouter étudiant")
+    print("3. Afficher classes")
+    print("4. Afficher étudiants d'une classe")
+    print("5. Rechercher étudiant")
+    print("6. Supprimer étudiant")
+    print("7. Quitter")
 
+    choix = input("ENTREZ VOTRE CHOIX: ")
 
-ecole.afficher_classes()
+    if choix == "1" :
+       nom_classe = input("Entrez le nom de la classe: ")
+       nouveau_classe = Classe(nom_classe)
+       ecole.ajouter_classe(nouveau_classe)
 
-print("---------------------")
+    elif choix == "2" :
+        nom_etudiant = input("Entrez le nom de l'etudiant: ")
+        age = int(input("Entrez l'age de l'etudiant: "))
+        matricule = int(input("Entrez matricule de l'etudiant: "))
+        nom_classe = input("Entrez le nom de la classe: ")
+        nouveau_etudiant = Etudiant(nom_etudiant, age, matricule)
+        ecole.ajouter_etudiant_dans_classe(nom_classe, nouveau_etudiant)
 
-ecole.trouver_classe("8eme")
+    elif choix == "3" :
+        ecole.afficher_classes()
+    
+    elif choix == "4" :
+        nom_classe = input("Entrez le nom de la classe: ")
+        ecole.afficher_etudiants_classe(nom_classe)
 
-ecole.ajouter_etudiant_dans_classe("8eme", e4)
+    elif choix == "5" :
+        nom = input("Entrez le nom de l'etudiant a recherche: ")
+        ecole.rechercher_etudiant(nom)
 
-cl2.afficher_etudiants()
-cl1.afficher_etudiants()
-
+    elif choix == "6" :
+        nom = input("Entrez le nom de l'etudiant a supprimer:  ")
+        ecole.supprimer_etudiant(nom)
+    
+    elif choix == "7" :
+        print("MERCI POUR L'UTILISATION")
+        break
+    else: 
+        print("choix invalide")
