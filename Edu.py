@@ -86,8 +86,41 @@ class Ecole :
                     print(f"Etudiant supprime de la classe {classe.nom_classe}")
                     return
         print("Etudiant non Trouve !!!")
+
+    
+    def sauvegarder(self):
+        fichier = open("ecole.txt", "w")
+        for classe in self.classes:
+            for etudiant in classe.liste_etudiants:
+                ligne = f"{classe.nom_classe},{etudiant.nom},{etudiant.age},{etudiant.matricule}\n"
+                fichier.write(ligne)
+        fichier.close()
+
+    def charger(self):
+        try:
+            fichier = open("ecole.txt", "r")
+            for ligne in fichier:
+                ligne = ligne.strip()
+                data = ligne.split(",")
+                nom_classe = data[0]
+                nom = data[1]
+                age = int(data[2])
+                matricule = int(data[3])
+                classe = self.trouver_classe(nom_classe)
+                
+                if not classe:
+                    classe = Classe(nom_classe)
+                    self.ajouter_classe(classe)
+                    
+                etudiant = Etudiant(nom, age, matricule)
+                classe.ajouter_etudiant(etudiant)
+                    
+            fichier.close()
+        except FileNotFoundError:
+            print("Aucune sauvegarde trouvée")
             
 ecole = Ecole("Lycee Bujumbura")
+ecole.charger()
 
 while True :
     print("\n ----- MENU -----")
@@ -130,6 +163,8 @@ while True :
         ecole.supprimer_etudiant(nom)
     
     elif choix == "7" :
+        ecole.sauvegarder()
+        print("Données sauvegardées")
         print("MERCI POUR L'UTILISATION")
         break
     else: 
